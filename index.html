@@ -84,7 +84,7 @@
     <li><a href="#flagship">The flagship route</a> — the yard round trip below,
     and the checker verdict it carries.</li>
     <li><a href="#bib">Rule of Nines: Finding the Long Tail of Grau KITTI on Grey Asphalt</a> — fifty methods, one
-    problem: where a LiDAR detector goes blind on winter data.</li>
+    problem: where a LiDAR detector goes blind on faint, still, rare cases — night, winter, small animals.</li>
     <li><a href="#reproductions">Published systems, reproduced and
     graded</a> — Fields2Cover, AutoE2E and CommonRoad, with the verdict
     printed either way.</li>
@@ -107,7 +107,7 @@
   verifies, and where the model disagrees with the yard, the model
   is fixed and the correction is kept in the record.</p>
 
-  <p>It was not a random yard. We chose a bounded one on purpose — one
+  <p>It was not a random yard. I chose a bounded one on purpose — one
   geofenced yard — in the industry's term, a small operational design domain
   (ODD) — a problem small enough to build a planner against and check end
   to end.</p>
@@ -207,7 +207,7 @@
     detector does on the average frame — but where it goes blind.</p>
   </blockquote>
 
-  <p>36 of 50 methods have been run on winter data and graded, and the
+  <p>36 of 50 methods have been run and graded — night, winter, and small-animal cases — and the
   programme is in progress — every verdict printed with the work, the
   passes and the misses, each read against the prediction registered
   before its run.</p>
@@ -286,9 +286,21 @@
 <section id="demos">
   <p class="kicker">// 06 · Demos</p>
   <h2>Demo 1 — Planner · Demo 2 — Validation</h2>
-  <p>Two narrated walkthroughs, shipped with release v1.0.1:
-  <a href="https://github.com/Narsiesse/motion-planning-portfolio/releases/tag/v1.0.1">watch both demos in the v1.0.1 release</a>
-  (Demo 1 planner, 2:52; Demo 2 validation, 1:58).</p>
+  <p>Two narrated walkthroughs, shipped with release v1.0.1
+  (Demo 1 planner, 2:52; Demo 2 validation, 1:58).
+  Also in <a href="https://github.com/Narsiesse/motion-planning-portfolio/releases/tag/v1.0.1">the v1.0.1 release</a>.</p>
+  <figure>
+    <video controls preload="metadata" width="1000"
+           src="assets/demo1-planner.mp4"
+           aria-label="Demo 1 — Planner, narrated walkthrough"></video>
+    <figcaption>Demo 1 — Planner (2:52), narrated.</figcaption>
+  </figure>
+  <figure>
+    <video controls preload="metadata" width="1000"
+           src="assets/demo2-validation.mp4"
+           aria-label="Demo 2 — Validation, narrated walkthrough"></video>
+    <figcaption>Demo 2 — Validation (1:58), narrated.</figcaption>
+  </figure>
 </section>
 
 <footer>
