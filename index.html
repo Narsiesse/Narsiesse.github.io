@@ -20,7 +20,7 @@
   .wrap{max-width:var(--max); margin:0 auto; padding:0 20px}
   a{color:var(--accent); text-decoration:none}
   a:hover{text-decoration:underline}
-  header{padding:56px 0 8px}
+  header{padding:36px 0 8px; scroll-margin-top:72px}
   h1{font-size:2.6rem; line-height:1.1; margin:0 0 6px; letter-spacing:-0.01em}
   .roles{color:var(--muted); font-size:1.05rem; letter-spacing:0.01em; margin:0 0 18px}
   .claim{font-size:1.22rem; line-height:1.5; margin:0 0 14px; max-width:44em}
@@ -50,6 +50,25 @@
   footer{margin-top:48px; padding:26px 0 40px; border-top:1px solid var(--line);
     color:var(--muted); font-size:0.95rem}
   footer p{margin:0 0 8px}
+
+  .topnav{position:sticky; top:0; z-index:10; background:var(--bg); border-bottom:1px solid var(--line);
+    display:flex; flex-wrap:wrap; gap:6px 16px; align-items:center; padding:12px 0; font-size:0.95rem}
+  .topnav .brand{font-weight:700; color:var(--ink); margin-right:6px}
+  .topnav a:focus-visible, .btn:focus-visible, .card:focus-visible, .chip:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+  section{scroll-margin-top:72px}
+  .actions{display:flex; flex-wrap:wrap; gap:12px; margin:18px 0 10px}
+  .btn{display:inline-block; padding:11px 18px; border-radius:6px; border:1px solid var(--accent); font-weight:600}
+  .btn.primary{background:var(--accent); color:#fff}
+  .btn.secondary{color:var(--accent); background:var(--bg)}
+  .proof{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin:18px 0 6px}
+  .chip{display:block; border:1px solid var(--line); border-radius:6px; padding:12px 14px; background:var(--panel); color:var(--ink)}
+  .chip strong{display:block; font-size:1.05rem}
+  .chip span{color:var(--muted); font-size:0.9rem}
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin-top:14px}
+  .card{display:block; border:1px solid var(--line); border-radius:6px; padding:16px; color:var(--ink); background:var(--bg)}
+  .card strong{display:block; margin-bottom:6px}
+  .card span{color:var(--muted); font-size:0.95rem}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
   @media (max-width:600px){
     h1{font-size:2rem}
     .claim{font-size:1.1rem}
@@ -61,34 +80,71 @@
 <body>
 <div class="wrap">
 
-<header>
+<nav class="topnav" aria-label="Page contents">
+  <a class="brand" href="#top">Narsiesse</a>
+  <a href="#demos">Demos</a>
+  <a href="#flagship">Flagship</a>
+  <a href="#bib">Rule of Nines</a>
+  <a href="#reproductions">Reproductions</a>
+  <a href="#method">Method</a>
+  <a href="https://github.com/Narsiesse/motion-planning-portfolio">GitHub</a>
+  <a href="mailto:narsiesse@gmail.com">Email</a>
+</nav>
+
+<header id="top">
   <h1>Narsiesse</h1>
-  <p class="roles">Motion Planning · Simulation · Validation</p>
+  <p class="roles">Junior Motion Planning Engineer — simulation · validation</p>
   <p class="claim">One real yard, measured where it mattered. A planner and an independent
   checker built against it — and a 9,987.4-metre route the checker passed,
   end to end.</p>
   <p class="framing">I am building toward a <strong>junior Motion Planning
-  Engineer</strong> role — supervised, simulation-first. My background is the
+  Engineer</strong> role — supervised, simulation-first, through relevant experience. My background is the
   driver's seat: I drive fuel at night, in Ontario winters, and the ground
-  truth for this work is a yard I know from behind the wheel.</p>
-  <nav class="contact">
-    <a href="https://github.com/Narsiesse/motion-planning-portfolio">GitHub — github.com/Narsiesse/motion-planning-portfolio</a>
-    <a href="mailto:narsiesse@gmail.com">narsiesse@gmail.com</a>
-  </nav>
+  truth for this work is a yard I know from behind the wheel. AI assistance is labelled openly below.</p>
+  <div class="actions">
+    <a class="btn primary" href="#demos">▶ Watch Demo 1 — Planner (2:52)</a>
+    <a class="btn secondary" href="https://github.com/Narsiesse/motion-planning-portfolio">GitHub repo</a>
+  </div>
+  <p class="provenance"><a href="mailto:narsiesse@gmail.com">narsiesse@gmail.com</a> · DOI <a href="https://doi.org/10.5281/zenodo.25333962">10.5281/zenodo.25333962</a></p>
+  <div class="proof" aria-label="Proof strip">
+    <a class="chip" href="#flagship"><strong>9,987.4 m — checker PASS</strong><span>Flagship yard round trip, graded end to end</span></a>
+    <a class="chip" href="#bib"><strong>36 of 50 graded</strong><span>Rule of Nines research programme</span></a>
+    <a class="chip" href="#bib"><strong>22/480 → 372/480</strong><span>Vehicle coincident share, live → zeroed, paired ablation</span></a>
+    <a class="chip" href="https://doi.org/10.5281/zenodo.25333962"><strong>DOI 10.5281/zenodo.25333962</strong><span>Archived release v1.0.1</span></a>
+  </div>
 </header>
+
+
+
+<section id="demos">
+  <p class="kicker">// Watch first · Demos</p>
+  <h2>Demo 1 — Planner · Demo 2 — Validation</h2>
+  <p>Two narrated walkthroughs (4:50 total), shipped with release v1.0.1. Start with Demo 1 for the planner hook; Demo 2 carries the validation depth and statistics. Sound on — click to play.
+  (Demo 1 planner, 2:52; Demo 2 validation, 1:58).
+  Also in <a href="https://github.com/Narsiesse/motion-planning-portfolio/releases/tag/v1.0.1">the v1.0.1 release</a>.</p>
+  <figure>
+    <video controls preload="none" playsinline width="1000"
+           src="assets/demo1-planner.mp4"
+           aria-label="Demo 1 — Planner, narrated walkthrough"></video>
+    <figcaption>Demo 1 — Planner (2:52), narrated. Sound on.</figcaption>
+  </figure>
+  <figure>
+    <video controls preload="none" playsinline width="1000"
+           src="assets/demo2-validation.mp4"
+           aria-label="Demo 2 — Validation, narrated walkthrough"></video>
+    <figcaption>Demo 2 — Validation (1:58), narrated. Sound on.</figcaption>
+  </figure>
+</section>
 
 <section aria-label="Start here">
   <p class="kicker">Start here</p>
   <h2>What to review first</h2>
-  <ol class="start">
-    <li><a href="#flagship">The flagship route</a> — the yard round trip below,
-    and the checker verdict it carries.</li>
-    <li><a href="#bib">Rule of Nines: Finding the Long Tail of Grau KITTI on Grey Asphalt</a> — fifty methods, one
-    problem: where a LiDAR detector goes blind on faint, still, rare cases — night, winter, small animals.</li>
-    <li><a href="#reproductions">Published systems, reproduced and
-    graded</a> — Fields2Cover, AutoE2E and CommonRoad, with the verdict
-    printed either way.</li>
-  </ol>
+  <div class="cards">
+    <a class="card" href="#demos"><strong>Watch — 4:50 total</strong><span>Demo 1 planner hook (2:52), Demo 2 validation and statistics (1:58). Narrated, sound on.</span></a>
+    <a class="card" href="#flagship"><strong>Flagship — checker verdict</strong><span>Yard round trip, 9,987.4 m checker PASS, measured results, misses standing.</span></a>
+    <a class="card" href="#bib"><strong>Rule of Nines: Finding the Long Tail of Grau KITTI on Grey Asphalt — 36 of 50</strong><span>Faint, still, rare: night, winter, small animals. DOI archived.</span></a>
+  </div>
+  <p style="margin-top:14px">Also: <a href="#reproductions">Reproductions — Fields2Cover · AutoE2E · CommonRoad</a>, verdict printed either way.</p>
 </section>
 
 <section id="flagship">
@@ -128,7 +184,7 @@
   </blockquote>
 
   <figure>
-    <video autoplay muted loop playsinline width="918" height="744"
+    <video autoplay muted loop playsinline preload="metadata" width="918" height="744"
            poster="assets/flagship-route-poster.jpg"
            src="assets/flagship-route-v25-legend-dec15.mp4"
            aria-label="The flagship yard round trip, animated"></video>
@@ -165,26 +221,11 @@
   <a href="https://github.com/Narsiesse/motion-planning-portfolio/tree/main/planning/flagship-yard">the flagship in the GitHub repo</a>.</p>
 </section>
 
-<section id="method">
-  <p class="kicker">// 02 · Method</p>
-  <h2>How I work</h2>
-  <p>Every build runs the same loop: <strong>VRG — Verify, Reproduce,
-  Grade.</strong> Predictions are registered before a run; the run is
-  reproduced; the result is graded against the prediction, and misses stand.
-  A fired gate is a finding, never a bypass.</p>
-  <p>AI is my tool, and I say so plainly. I set the goals and the constraints
-  from the real yard; the AI generates the options and writes the code; I run
-  it, check every result against an independent checker or the ground truth,
-  and make the final decisions. Every change in this work is recorded — what
-  I asked, what changed, what the test showed, and where AI helped.</p>
-  <p>I do not apologize for working this way. It makes me more productive,
-  and it is how I am learning to be a junior motion-planning engineer.</p>
-</section>
-
 <section id="bib">
-  <p class="kicker">// 03 · Research programme</p>
+  <p class="kicker">// 02 · Research programme</p>
   <h2>Rule of Nines: Finding the Long Tail of Grau KITTI on Grey Asphalt</h2>
   <p class="provenance">Faint, Still, Rare: night, winter, small animals</p>
+  <p class="provenance">Archived at DOI: <a href="https://doi.org/10.5281/zenodo.25333962">10.5281/zenodo.25333962</a></p>
   <p class="provenance">Edge-case detection research · real winter driving
   data (the CADC dataset) · PointPillars-class LiDAR detector</p>
 
@@ -239,9 +280,8 @@
   <a href="https://github.com/Narsiesse/motion-planning-portfolio/tree/main/perception/bib-faint-still-rare">the programme README in the repo</a>.</p>
 </section>
 
-
 <section id="reproductions">
-  <p class="kicker">// 04 · Reproductions</p>
+  <p class="kicker">// 03 · Reproductions</p>
   <h2>Published systems, reproduced and graded</h2>
   <p>The same loop — verify, reproduce, grade — run on other people's
   systems, with the verdict printed either way.</p>
@@ -259,6 +299,22 @@
     defect proved to be my own harness.
     <a href="https://github.com/Narsiesse/motion-planning-portfolio/tree/main/benchmarks/commonroad">CommonRoad in the repo</a>.</li>
   </ul>
+</section>
+
+<section id="method">
+  <p class="kicker">// 04 · Method</p>
+  <h2>How I work</h2>
+  <p>Every build runs the same loop: <strong>VRG — Verify, Reproduce,
+  Grade.</strong> Predictions are registered before a run; the run is
+  reproduced; the result is graded against the prediction, and misses stand.
+  A fired gate is a finding, never a bypass.</p>
+  <p>AI is my tool, and I say so plainly. I set the goals and the constraints
+  from the real yard; the AI generates the options and writes the code; I run
+  it, check every result against an independent checker or the ground truth,
+  and make the final decisions. Every change in this work is recorded — what
+  I asked, what changed, what the test showed, and where AI helped.</p>
+  <p>I do not apologize for working this way. It makes me more productive,
+  and it is how I am learning to be a junior motion-planning engineer.</p>
 </section>
 
 <section id="future">
@@ -283,34 +339,20 @@
   <p class="label-line">CONCEPT VISUALIZATION — a mock-up, not a measured route</p>
 </section>
 
-<section id="demos">
-  <p class="kicker">// 06 · Demos</p>
-  <h2>Demo 1 — Planner · Demo 2 — Validation</h2>
-  <p>Two narrated walkthroughs, shipped with release v1.0.1
-  (Demo 1 planner, 2:52; Demo 2 validation, 1:58).
-  Also in <a href="https://github.com/Narsiesse/motion-planning-portfolio/releases/tag/v1.0.1">the v1.0.1 release</a>.</p>
-  <figure>
-    <video controls preload="metadata" width="1000"
-           src="assets/demo1-planner.mp4"
-           aria-label="Demo 1 — Planner, narrated walkthrough"></video>
-    <figcaption>Demo 1 — Planner (2:52), narrated.</figcaption>
-  </figure>
-  <figure>
-    <video controls preload="metadata" width="1000"
-           src="assets/demo2-validation.mp4"
-           aria-label="Demo 2 — Validation, narrated walkthrough"></video>
-    <figcaption>Demo 2 — Validation (1:58), narrated.</figcaption>
-  </figure>
-</section>
-
 <footer>
   <p><strong>Narsiesse</strong> · <a href="mailto:narsiesse@gmail.com">narsiesse@gmail.com</a> ·
   <a href="https://github.com/Narsiesse/motion-planning-portfolio">github.com/Narsiesse/motion-planning-portfolio</a></p>
   <p>Built with AI assistance, directed, run, and reviewed by me —
   assistance labelled openly.</p>
   <p>DOI: <a href="https://doi.org/10.5281/zenodo.25333962">10.5281/zenodo.25333962</a></p>
+<p><a href="#top">Back to top ↑</a></p>
 </footer>
 
 </div>
+<script>
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('video[autoplay]').forEach(function(v){ v.removeAttribute('autoplay'); v.pause(); });
+}
+</script>
 </body>
 </html>
