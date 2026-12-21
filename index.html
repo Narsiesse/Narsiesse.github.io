@@ -86,6 +86,7 @@
   <a href="#flagship">Flagship</a>
   <a href="#bib">Rule of Nines</a>
   <a href="#reproductions">Reproductions</a>
+  <a href="#edge-cases">Edge Cases</a>
   <a href="#method">Method</a>
   <a href="https://github.com/Narsiesse/motion-planning-portfolio">GitHub</a>
   <a href="mailto:narsiesse@gmail.com">Email</a>
@@ -299,6 +300,24 @@
     defect proved to be my own harness.
     <a href="https://github.com/Narsiesse/motion-planning-portfolio/tree/main/benchmarks/commonroad">CommonRoad in the repo</a>.</li>
   </ul>
+</section>
+
+<section id="edge-cases">
+  <h2>Edge cases — degraded conditions</h2>
+  <p>Ten simulation-first studies, each changing one variable, with prediction and bars registered before the seat run, an independent checker, and misses/trades standing. Grid simulation evidence of process — not hardware or field evidence.</p>
+  <ul>
+    <li><strong>Latency</strong> — planner medians 0.281 / 3.483 / 1.036 ms, checker PASS.</li>
+    <li><strong>Dynamic actor</strong> — reached goal, 57 steps, 3 waits, 0 collisions, minimum 1.0 m.</li>
+    <li><strong>Localization offset</strong> — 0.30 m passes every direction; larger offsets pass north only.</li>
+    <li><strong>Safety buffer</strong> — minimum margin 2.0 m, 0 waits/collisions, +13 steps.</li>
+    <li><strong>GPS drift/stale/loss/recovery</strong> — 77 steps, 22 waits, 0 hits, resume at 0.20 m error.</li>
+    <li><strong>Dead reckoning through GPS outage</strong> — 54 steps, 0 waits/hits, max error 0.62 m, conditional on encoder quality.</li>
+    <li><strong>Cellular + sensor faults</strong> — 81 steps, 27 waits, 0 hits or illegal moves.</li>
+    <li><strong>Traction / load / trailer</strong> — 23.0 s baseline to 52.5 s icy, loaded, with trailer; 0 hits.</li>
+    <li><strong>Weather / light / snow-edge</strong> — clear 55 steps to snow 113, detected at 2.83 m, 0 hits.</li>
+    <li><strong>Stale map</strong> — corrected 55 moves, 0 hits; naive stale map 4 hits.</li>
+  </ul>
+  <p>Regression: 10 of 10 PASS. Full code, predictions, results, hazard table, stage cards, and ops-cost summary: <a href="https://github.com/Narsiesse/motion-planning-portfolio/blob/main/EDGE-CASES.md">EDGE-CASES.md in the repo</a>.</p>
 </section>
 
 <section id="method">
