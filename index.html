@@ -213,10 +213,7 @@
     practice for the one-in-one-out gate encounter — 75 of 75 simulated
     encounters PASS. Conflicts resolve by waiting, never by pricing a closer
     pass.</li>
-    <li><strong>Localization (v5, adopted estimate):</strong> max error
-    1.42&nbsp;m, mean 0.30&nbsp;m, final 0.07&nbsp;m against ground truth —
-    the project's own 1.0&nbsp;m bar is unmet, and that stands on the
-    record.</li>
+    <li><strong>Localization, labelled by test (LOC-A to LOC-E):</strong> LOC-A yard estimator v5 (taped/surveyed witnesses, record-verified grade b): mean error 0.30 m, final 0.07 m, worst point 1.42 m vs its own 1.0 m stretch bar - miss standing. LOC-B offset injection: 0.30 m passes all directions; 1.42 m fails east/west/south, passes north (injected offset, not estimator error). LOC-C synthetic GPS-outage EKF: max moving error 0.62 m, zero waits, PASS. LOC-D synthetic EKF (record-verified grade b): RMS 0.212 m, PASS. LOC-E particle filter PF500: RMS 0.133 m, PASS. Five separate tests with five separate bars - the LOC-A miss does not contaminate the LOC-C/D/E passes and they do not erase it. Simulation/model only beyond the measured yard geometry; no hardware claim. Research count 36/50 and graded loop 9,987.4 m unchanged.</li>
     <li><strong>C++ ports:</strong> each verified against its Python twin —
     an independent pass recompiled and re-ran them from scratch: 8 of 8
     confirmed.</li>
@@ -360,10 +357,10 @@
   <ul>
     <li><strong>Latency</strong> — planner medians 0.281 / 3.483 / 1.036 ms, checker PASS.</li>
     <li><strong>Dynamic actor</strong> — reached goal, 57 steps, 3 waits, 0 collisions, minimum 1.0 m.</li>
-    <li><strong>Localization offset</strong> — 0.30 m passes every direction; larger offsets pass north only.</li>
+    <li><strong>LOC-B localization offset injection</strong> - 0.30 m passes every direction; 1.42 m fails east/west/south, passes north. Injected offset, not estimator error.</li>
     <li><strong>Safety buffer</strong> — minimum margin 2.0 m, 0 waits/collisions, +13 steps.</li>
-    <li><strong>GPS drift/stale/loss/recovery</strong> — 77 steps, 22 waits, 0 hits, resume at 0.20 m error.</li>
-    <li><strong>Dead reckoning through GPS outage</strong> — 54 steps, 0 waits/hits, max error 0.62 m, conditional on encoder quality.</li>
+    <li><strong>LOC-C raw GPS baseline arm</strong> - 77 steps, 22 waits, max moving error 1.414 m, resume at 0.20 m error.</li>
+    <li><strong>LOC-C GPS-outage EKF</strong> - 54 steps, 0 waits/hits, max moving error 0.62 m vs 1.5 m bar, PASS, conditional on encoder quality.</li>
     <li><strong>Cellular + sensor faults</strong> — 81 steps, 27 waits, 0 hits or illegal moves.</li>
     <li><strong>Traction / load / trailer</strong> — 23.0 s baseline to 52.5 s icy, loaded, with trailer; 0 hits.</li>
     <li><strong>Weather / light / snow-edge</strong> — clear 55 steps to snow 113, detected at 2.83 m, 0 hits.</li>
