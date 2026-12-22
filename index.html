@@ -76,9 +76,13 @@
     section{padding-top:30px}
   }
 </style>
+<style id="doi-overflow-fix-dec21">
+.doi-overflow-fix{overflow-wrap:anywhere!important;word-break:break-word!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;font-size:clamp(.82rem,1.6vw,1rem)!important;line-height:1.35!important}
+.doi-overflow-parent{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+</style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap doi-overflow-parent">
 
 <nav class="topnav" aria-label="Page contents">
   <a class="brand" href="#top">Narsiesse</a>
@@ -106,12 +110,12 @@
     <a class="btn primary" href="#demos">▶ Watch Demo 1 — Planner (2:52)</a>
     <a class="btn secondary" href="https://github.com/Narsiesse/motion-planning-portfolio">GitHub repo</a>
   </div>
-  <p class="provenance"><a href="mailto:narsiesse@gmail.com">narsiesse@gmail.com</a> · DOI <a href="https://doi.org/10.5281/zenodo.25333962">10.5281/zenodo.25333962</a></p>
-  <div class="proof" aria-label="Proof strip">
+  <p class="provenance doi-overflow-parent"><a href="mailto:narsiesse@gmail.com">narsiesse@gmail.com</a> · DOI <a href="https://doi.org/10.5281/zenodo.25333962" class="doi-overflow-fix">10.5281/zenodo.25333962</a></p>
+  <div class="proof doi-overflow-parent" aria-label="Proof strip">
     <a class="chip" href="#flagship"><strong>9,987.4 m — checker PASS</strong><span>Flagship yard round trip, graded end to end</span></a>
     <a class="chip" href="#bib"><strong>36 of 50 graded</strong><span>Rule of Nines research programme</span></a>
     <a class="chip" href="#bib"><strong>22/480 → 372/480</strong><span>Vehicle coincident share, live → zeroed, paired ablation</span></a>
-    <a class="chip" href="https://doi.org/10.5281/zenodo.25333962"><strong>DOI 10.5281/zenodo.25333962</strong><span>Archived release v1.0.1</span></a>
+    <a class="chip doi-overflow-parent" href="https://doi.org/10.5281/zenodo.25333962"><strong class="doi-overflow-fix">DOI 10.5281/zenodo.25333962</strong><span>Archived release v1.0.1</span></a>
   </div>
 </header>
 
@@ -250,7 +254,7 @@
   <p class="kicker">// 02 · Research programme</p>
   <h2>Rule of Nines: Finding the Long Tail of Grau KITTI on Grey Asphalt</h2>
   <p class="provenance">Faint, Still, Rare: night, winter, small animals</p>
-  <p class="provenance">Archived at DOI: <a href="https://doi.org/10.5281/zenodo.25333962">10.5281/zenodo.25333962</a></p>
+  <p class="provenance doi-overflow-parent">Archived at DOI: <a href="https://doi.org/10.5281/zenodo.25333962" class="doi-overflow-fix">10.5281/zenodo.25333962</a></p>
   <p class="provenance">Edge-case detection research · real winter driving
   data (the CADC dataset) · PointPillars-class LiDAR detector</p>
 
@@ -402,7 +406,7 @@
   <a href="https://github.com/Narsiesse/motion-planning-portfolio">github.com/Narsiesse/motion-planning-portfolio</a></p>
   <p>Built with AI assistance, directed, run, and reviewed by me —
   assistance labelled openly.</p>
-  <p>DOI: <a href="https://doi.org/10.5281/zenodo.25333962">10.5281/zenodo.25333962</a></p>
+  <p class="doi-overflow-parent">DOI: <a href="https://doi.org/10.5281/zenodo.25333962" class="doi-overflow-fix">10.5281/zenodo.25333962</a></p>
 <p><a href="#top">Back to top ↑</a></p>
 </footer>
 
