@@ -251,6 +251,7 @@
 <li><strong>Nav2 yard drive (Dec 22):</strong> Nav2 (Smac planner, Regulated Pure Pursuit controller) drove the yard gate-to-B7 route in Gazebo: travelled 64.45 m in 65.5 s, endpoint error 0.936 m, zero blocked-cell hits, checker PASS. A declared plan-gate correction was applied before driving (cell-centre shift plus straight approach into the one-cell pocket); the earlier v6 miss stands. Ground-truth odometry relay, no AMCL or sensors; simulation only, no hardware claim.</li>
 <li><strong>CARLA sensor and obstacle slices (Dec 22):</strong> stationary lidar/camera/GNSS/IMU slice PASS (above-ground annulus increase +62.5 points over 15 frames a side, independent checker recount agrees); moving ego PASS, 57.7 m travelled, max lateral 0.03 m; obstacle-stop PASS, stopped with a 7.18 m gap, zero collisions. Simulation only; no planner or hardware claim. Research count 36/50 unchanged; graded loop 9,987.4 m unchanged.</li>
 <li><strong>Nav2 2,000 m road-tile drive (Dec 22):</strong> Nav2 (Smac planner, Regulated Pure Pursuit controller) planned and drove the 2,000 m road tile in Gazebo behind the plan gate: travelled 2004.20 m in 507.2 s, endpoint error 0.353 m from the tile end, 0 blocked-cell hit(s) in the true-pose trace. Checker PASS against the registered bars (endpoint within 1.0 m, zero blocked hits, drive within 750 s, gated plan free). Simulation/model tile only; adds no metres. Graded loop 9,987.4 m unchanged, model chain 10,132.409 m unchanged, research count 36/50 unchanged. Ground-truth odometry relay, no AMCL or sensors; no hardware claim.</li>
+<li><strong>ROS 2 interface + fault injection (Dec 22):</strong> synthetic lidar/camera/GNSS/IMU-shaped publishers at 10 Hz through a fault injector to a consumer that rejects stale data. Four arms, seat PASS, checker PASS: nominal 560 fresh accepted, stale used 0; drop burst watchdog stop and recovery, stale used 0; 0.8 s delay 160 stale rejected, stale used 0; stale stamps 156 rejected, stale used 0. Simulation only, synthetic publishers, no drivers, no hardware claim. Research count 36/50 and graded loop 9,987.4 m unchanged.</li>
   </ul>
   <!--DEC21-RESTORE-FLAGSHIP-END-->
 </section>
@@ -297,10 +298,7 @@
     (Paired ablation on identical actor placements: vehicle coincident share 22/480 live → 276/480 muted → 372/480 zeroed; Wilson 95% intervals non-overlapping, Cohen's h 1.29–1.72; leakage audit 75 drives, zero duplicates. Paired cluster bootstrap by frame now run (Dec 22, totals regenerated exact; intervals in December 21 research verdicts below).) For
     pedestrians it barely moved on mute (9/330 → 15/330) — returns and
     placement are the binding constraint there.</li>
-    <li><strong>The xyz-only retrain</strong> — intensity channel dropped,
-    everything else held — missed all three of its registered predictions
-    on real data (car recall −9.90 points, pedestrian recall −16.03), even
-    as it repaired sim matching. The misses stand.</li>
+    <li><strong>The xyz-only retrain, labelled by dataset</strong> - on real CADC validation data (14 drives, 1,324 frames) it missed all three registered predictions: Car distance recall 3,885/7,464 (0.5205) to 3,146/7,464 (0.4215), Pedestrian distance recall 684/3,600 (0.1900) to 107/3,600 (0.0297), Pedestrian IoU-0.5 precision 541/1,857 (0.2913) to 41/254 (0.1614). On the separate 60-frame simulation probe, the same weights raised coincident vehicle share 22/480 (0.0458) to 270/480 (0.5625), pedestrians 9/330 to 0/330. Intensity is a crutch the real-data model leans on and the simulation placement punishes; the misses stand. Frozen-detector mute/zero (22/480 to 276/480 to 372/480) is a different experiment, not the retrain.</li>
     <li><strong>Study 37 — runtime monitoring.</strong> The monitor fired on
     exactly one date in the record — and that date is the independently
     measured recall collapse. Detection and harm coincide in a single
@@ -328,7 +326,9 @@
     k=2 of 3 voters on identical frozen drives/frames; vote recall 0.0458
     vs best single 0.1034, recall bar missed; vote FP 1,735, FP bar passed.
     Checker PASS, miss stands, bars unchanged. Research count 36/50 unchanged.</li>
+<li><strong>Remaining-14 ledger reconciliation (Dec 22):</strong> priority list built, no cuts. Six of the 14 ledger rows are already graded or measured behind stale rows (#34, #43, #40 Spec B, #29, #36, #50 inside #4); genuinely ungraded work is 8 studies (#8, #10, #11, #18, #26, #45, #46, #47). Count stays 36/50 pending a ruling on bookkeeping credit - no count change is claimed here, and #50 is never double-counted.</li>
 <li><strong>Paired cluster bootstrap (Dec 22):</strong> totals regenerated exact, vehicles 22/480 live, 276/480 muted, 372/480 zeroed; pedestrians 9/330 live, 15/330 muted, 34/330 zeroed. Paired cluster bootstrap by frame, 10,000 redraws: vehicle muted-live median +52.92 pp, middle 95% [+48.54, +57.08] pp; vehicle zeroed-live median +72.92 pp, middle 95% [+70.21, +75.62] pp; pedestrian muted-live median +1.81 pp, middle 95% [-0.94, +4.88] pp (interval includes zero); pedestrian zeroed-live median +7.59 pp, middle 95% [+3.61, +11.59] pp. Checker PASS. Count unchanged at 36/50.</li>
+<li><strong>Stats family (Dec 22):</strong> four primary paired contrasts declared before formal testing - vehicle live-vs-muted, vehicle live-vs-zeroed, pedestrian live-vs-muted, pedestrian live-vs-zeroed (22/276/372 of 480; 9/15/34 of 330); muted-vs-zeroed secondary. Holm step-down adjustment is registered if p-values are ever reported for this family (first-step alpha 0.0125); intervals and effect sizes stand regardless. The 50 studies are not one family, so no blanket correction; remaining studies register power on discordant pairs or are labelled descriptive only.</li>
   </ul>
   <!--DEC21-RESTORE-RESEARCH-END-->
 </section>
