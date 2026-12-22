@@ -291,8 +291,7 @@
     vehicles the LiDAR intensity channel is causally implicated in the
     sim-to-real gap: muting it lifts the frozen detector's coincident share
     on placed sim actors from 0.0458 to 0.575, and zeroing it to 0.775
-    (Paired ablation on identical actor placements: vehicle coincident share 22/480 live → 276/480 muted → 372/480 zeroed; Wilson 95% intervals non-overlapping, Cohen's h 1.29–1.72; leakage audit 75 drives, zero duplicates. Intervals are descriptive, paired cluster
-    bootstrap the named upgrade.) For
+    (Paired ablation on identical actor placements: vehicle coincident share 22/480 live → 276/480 muted → 372/480 zeroed; Wilson 95% intervals non-overlapping, Cohen's h 1.29–1.72; leakage audit 75 drives, zero duplicates. Paired cluster bootstrap by frame now run (Dec 22, totals regenerated exact; intervals in December 21 research verdicts below).) For
     pedestrians it barely moved on mute (9/330 → 15/330) — returns and
     placement are the binding constraint there.</li>
     <li><strong>The xyz-only retrain</strong> — intensity channel dropped,
@@ -322,6 +321,7 @@
     redraws: delta median 0.0487, 95% interval [0.0393, 0.0516], excludes
     zero, checker PASS. Earlier all-rows grading BAR_MISS stands as record.
     Research count 36/50 unchanged.</li>
+<li><strong>Paired cluster bootstrap (Dec 22):</strong> totals regenerated exact, vehicles 22/480 live, 276/480 muted, 372/480 zeroed; pedestrians 9/330 live, 15/330 muted, 34/330 zeroed. Paired cluster bootstrap by frame, 10,000 redraws: vehicle muted-live median +52.92 pp, middle 95% [+48.54, +57.08] pp; vehicle zeroed-live median +72.92 pp, middle 95% [+70.21, +75.62] pp; pedestrian muted-live median +1.81 pp, middle 95% [-0.94, +4.88] pp (interval includes zero); pedestrian zeroed-live median +7.59 pp, middle 95% [+3.61, +11.59] pp. Checker PASS. Count unchanged at 36/50.</li>
   </ul>
   <!--DEC21-RESTORE-RESEARCH-END-->
 </section>
