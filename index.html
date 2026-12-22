@@ -141,17 +141,6 @@
   <div class="cards">
     <a class="card" href="#demos"><strong>Watch — 4:50 total</strong><span>Demo 1 planner hook (2:52), Demo 2 validation and statistics (1:58). Narrated, sound on.</span></a>
     <a class="card" href="#flagship"><strong>Flagship — checker verdict</strong><span>Yard round trip, 9,987.4 m checker PASS, measured results, misses standing.</span></a>
-<!-- DEC21-CORRECTED-FLAGSHIP-START -->
-<h3>Dec 21 seat-graded batch</h3>
-<ul>
-<li>43 items: 37 PASS, 5 MISS_STANDS, 1 BLOCKED.</li>
-<li>Road chain (model tiles): outbound chain 5060 m model, return chain 5060 m model; driven road 10120 m, 8 m declared gaps not driven (turnaround + yard re-entry); yard stages chained 426.47 m, kept separate, no double count.</li>
-<li>Return1 v1 oncoming miss 1.551 m stands; v2 passed with earlier encounter, bars unchanged.</li>
-<li>Named seat PASS builds: one-loop integration, probabilistic prediction, MPC vs PID, degraded ROS, own plugin vs Smac-like, DWB vs MPPI, Patch13 instrument, safety shield, trajectory smoothing, speed profile, RRT planner, Stanley vs pure pursuit, costmap inflation, EKF localization, occupancy grid, behaviour tree, state lattice, Dubins path, dynamic replanning, particle filter, Frenet planner, HAL, log-replay, latency-jitter, dynamics traction, SITL transfer.</li>
-<li>Regression v2 26/26 matched, 3 expected misses standing.</li>
-<li>Simulation / synthetic only where stated in each pack. No hardware claim. Graded shuttle-loop figure 9987.4 m unchanged; claim gate BLOCKED. Research count 36/50 unchanged; misses stand, listed in the repo batch.</li>
-</ul>
-<!-- DEC21-CORRECTED-FLAGSHIP-END -->
 
     <a class="card" href="#bib"><strong>Rule of Nines: Finding the Long Tail of Grau KITTI on Grey Asphalt — 36 of 50</strong><span>Faint, still, rare: night, winter, small animals. DOI archived.</span></a>
   </div>
@@ -230,6 +219,31 @@
   </ul>
   <p>Full record, code and run instructions:
   <a href="https://github.com/Narsiesse/motion-planning-portfolio/tree/main/planning/flagship-yard">the flagship in the GitHub repo</a>.</p>
+<!--DEC21-RESTORE-FLAGSHIP-START-->
+  <h3>December 21 &mdash; road chain and seat-graded batch</h3>
+  <ul class="results">
+    <li><strong>Road chain (model tiles):</strong> outbound chain 5060&nbsp;m
+    model, return chain 5060&nbsp;m model; driven road 10120&nbsp;m, with
+    8&nbsp;m declared gaps not driven (turnaround + yard re-entry). Yard
+    stages chained 426.47&nbsp;m, kept separate, no double count.</li>
+    <li><strong>Return1:</strong> v1 oncoming miss 1.551&nbsp;m stands; v2
+    passed with an earlier encounter, bars unchanged.</li>
+    <li><strong>Seat-graded batch:</strong> 43 items: 37 PASS, 5
+    MISS_STANDS, 1 BLOCKED (the claim gate). Named seat PASS builds
+    including one-loop integration, probabilistic prediction, MPC vs PID,
+    degraded ROS, own plugin vs Smac-like, DWB vs MPPI, Patch13 instrument,
+    safety shield, trajectory smoothing, speed profile, RRT, Stanley vs
+    pure pursuit, costmap inflation, EKF localization, occupancy grid,
+    behaviour tree, state lattice, Dubins, dynamic replanning, particle
+    filter, Frenet planner, HAL, log-replay, latency-jitter, dynamics
+    traction, SITL.</li>
+    <li><strong>Regression:</strong> v2 26/26 matched, 3 expected misses
+    standing.</li>
+    <li><strong>Claim gate BLOCKED;</strong> graded shuttle-loop figure
+    9987.4&nbsp;m unchanged. Simulation / synthetic only where stated in
+    each pack; no hardware claim.</li>
+  </ul>
+  <!--DEC21-RESTORE-FLAGSHIP-END-->
 </section>
 
 <section id="bib">
@@ -265,13 +279,6 @@
   before its run.</p>
 
   <h3>Headline verdicts</h3>
-<!-- DEC21-CORRECTED-RESEARCH-START -->
-<ul>
-<li>NightOwls stage 2 PASS: fine-tuned beat pretrained recall at 0.1 FP/image, checker PASS; 36/50 unchanged.</li>
-<li>Calibration ECE gate BAR_MISS stands; calibration bootstrap BLOCKED.</li>
-<li>Rule of Nines: Finding the Long Tail of Grau KITTI on Grey Asphalt — Faint, Still, Rare: night, winter, small animals. 36 of 50. Vehicle coincident share 22/480 live, 276/480 muted, 372/480 zeroed; DOI: 10.5281/zenodo.25333962.</li>
-</ul>
-<!-- DEC21-CORRECTED-RESEARCH-END -->
 
   <ul class="results">
     <li><strong>Study 20 — the intensity channel (sim-to-real).</strong> For
@@ -297,6 +304,16 @@
   </ul>
   <p>The full ledger — all fifty methods, their states and their evidence:
   <a href="https://github.com/Narsiesse/motion-planning-portfolio/tree/main/perception/bib-faint-still-rare">the programme README in the repo</a>.</p>
+<!--DEC21-RESTORE-RESEARCH-START-->
+  <h3>December 21 &mdash; research verdicts</h3>
+  <ul class="results">
+    <li><strong>NightOwls stage 2 PASS</strong> &mdash; fine-tuned model
+    beat pretrained recall at 0.1 FP/image, checker PASS. Research count
+    36/50 unchanged.</li>
+    <li><strong>Calibration:</strong> ECE gate BAR_MISS stands; calibration
+    bootstrap BLOCKED.</li>
+  </ul>
+  <!--DEC21-RESTORE-RESEARCH-END-->
 </section>
 
 <section id="reproductions">
