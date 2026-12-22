@@ -314,8 +314,12 @@
     <li><strong>NightOwls stage 2 PASS</strong> &mdash; fine-tuned model
     beat pretrained recall at 0.1 FP/image, checker PASS. Research count
     36/50 unchanged.</li>
-    <li><strong>Calibration:</strong> ECE gate BAR_MISS stands; calibration
-    bootstrap BLOCKED.</li>
+        <li><!--CALIB-DEC22--><strong>Calibration:</strong> provenance found Dec 22 &mdash;
+    headline ECE is the check-drive subset (26,688 rows, 7 drives):
+    0.1022 &rarr; 0.0535 at T=0.75. Cluster bootstrap by drive, 10,000
+    redraws: delta median 0.0487, 95% interval [0.0393, 0.0516], excludes
+    zero, checker PASS. Earlier all-rows grading BAR_MISS stands as record.
+    Research count 36/50 unchanged.</li>
   </ul>
   <!--DEC21-RESTORE-RESEARCH-END-->
 </section>
